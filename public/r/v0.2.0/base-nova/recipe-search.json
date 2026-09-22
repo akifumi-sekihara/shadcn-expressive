@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "recipe-search",
+  "type": "registry:block",
+  "title": "shadcn-expressive · recipe-search",
+  "description": "Base UI + Nova API and dimensions; M3E-inspired appearance. Source-owned, no theme provider.",
+  "dependencies": [
+    "lucide-react@1.47.0"
+  ],
+  "registryDependencies": [
+    "http://127.0.0.1:5173/r/v0.2.0/base-nova/input-group.json"
+  ],
+  "files": [
+    {
+      "path": "registry/recipes/recipe-search.tsx",
+      "type": "registry:component",
+      "target": "@components/expressive/recipe-search.tsx",
+      "content": "/* Derived from shadcn/ui 98a1fe67b439324ddc857f47fbdce056600a4329.\nMIT License\n\nCopyright (c) 2023 shadcn\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\nimport { SearchIcon } from \"lucide-react\";\n\nimport {\n  InputGroup,\n  InputGroupAddon,\n  InputGroupInput,\n  InputGroupButton,\n} from \"@/components/ui/input-group\";\n\nexport function SearchRecipe() {\n  return (\n    <form action=\"/\" aria-label=\"サイト検索\">\n      <InputGroup>\n        <InputGroupAddon>\n          <SearchIcon aria-hidden=\"true\" />\n        </InputGroupAddon>\n        <InputGroupInput\n          name=\"q\"\n          aria-label=\"検索語\"\n          placeholder=\"何を探していますか？\"\n          type=\"search\"\n        />\n        <InputGroupAddon align=\"inline-end\">\n          <InputGroupButton type=\"submit\" variant=\"secondary\">\n            検索\n          </InputGroupButton>\n        </InputGroupAddon>\n      </InputGroup>\n    </form>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.2.0",
+    "upstream": "98a1fe67b439324ddc857f47fbdce056600a4329",
+    "base": "base",
+    "style": "nova",
+    "sha256": "11b8fdcba770b72e1c9bd51f8a48140dac469ee33b0c1c3ad1c3dd6b31e0c269"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme",
+  "type": "registry:style",
+  "title": "Optional expressive shape and motion tokens",
+  "description": "Base UI + Nova API and dimensions; M3E-inspired appearance. Source-owned, no theme provider.",
+  "files": [
+    {
+      "path": "registry/theme.css",
+      "type": "registry:file",
+      "target": "@styles/expressive/theme.css",
+      "content": "/* Optional. Components include these fallbacks and do not require this file.\n   These are this registry's adopted values, not official Material token values. */\n:root {\n  --m3e-radius-control: 9999px;\n  --m3e-radius-field: 0.75rem;\n  --m3e-radius-surface: 1rem;\n  --m3e-radius-popup: 0.75rem;\n  --m3e-radius-dialog: 1.75rem;\n  --m3e-radius-item: 0.5rem;\n  --m3e-duration-state: 120ms;\n  --m3e-duration-enter: 200ms;\n  --m3e-duration-exit: 150ms;\n  --m3e-ease-effects: cubic-bezier(0.2, 0, 0, 1);\n  --m3e-ease-spatial: cubic-bezier(0.2, 0, 0, 1);\n  --m3e-state-hover: 8%;\n  --m3e-state-pressed: 10%;\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.2.0",
+    "upstream": "98a1fe67b439324ddc857f47fbdce056600a4329",
+    "base": "base",
+    "style": "nova",
+    "sha256": "4a67960fbe8fd7134c2fce0efa57ad40e8ec8709cc7d9bc999e84406e99bb3e8"
+  }
+}

@@ -1,0 +1,8 @@
+pre-commit:
+  commands:
+    check:
+      run: pnpm check
+pre-push:
+  commands:
+    test:
+      run: pnpm test && pnpm build

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "recipe-shape-morph",
+  "type": "registry:block",
+  "title": "shadcn-expressive · recipe-shape-morph",
+  "description": "Base UI + Nova API and dimensions; M3E-inspired appearance. Source-owned, no theme provider.",
+  "dependencies": [
+    "lucide-react@1.47.0"
+  ],
+  "registryDependencies": [
+    "http://127.0.0.1:5173/r/v0.2.0/base-nova/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/recipes/recipe-shape-morph.tsx",
+      "type": "registry:component",
+      "target": "@components/expressive/recipe-shape-morph.tsx",
+      "content": "/* Derived from shadcn/ui 98a1fe67b439324ddc857f47fbdce056600a4329.\nMIT License\n\nCopyright (c) 2023 shadcn\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\nimport { SparklesIcon } from \"lucide-react\";\n\nimport { Button } from \"@/components/ui/button\";\n\nexport function ShapeMorphRecipe() {\n  return (\n    <Button className=\"transition-[border-radius,background-color] active:rounded-xl motion-reduce:transition-none\">\n      <SparklesIcon aria-hidden=\"true\" />\n      ひらめきを残す\n    </Button>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.2.0",
+    "upstream": "98a1fe67b439324ddc857f47fbdce056600a4329",
+    "base": "base",
+    "style": "nova",
+    "sha256": "79e20ab67fbb5cc59391fb1cad6c450674892755bfa6cf33eb702bb697e7fe42"
+  }
+}

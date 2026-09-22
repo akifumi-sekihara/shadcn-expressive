@@ -1,0 +1,17 @@
+/* Optional. Components include these fallbacks and do not require this file.
+   These are this registry's adopted values, not official Material token values. */
+:root {
+  --m3e-radius-control: 9999px;
+  --m3e-radius-field: 0.75rem;
+  --m3e-radius-surface: 1rem;
+  --m3e-radius-popup: 0.75rem;
+  --m3e-radius-dialog: 1.75rem;
+  --m3e-radius-item: 0.5rem;
+  --m3e-duration-state: 120ms;
+  --m3e-duration-enter: 200ms;
+  --m3e-duration-exit: 150ms;
+  --m3e-ease-effects: cubic-bezier(0.2, 0, 0, 1);
+  --m3e-ease-spatial: cubic-bezier(0.2, 0, 0, 1);
+  --m3e-state-hover: 8%;
+  --m3e-state-pressed: 10%;
+}

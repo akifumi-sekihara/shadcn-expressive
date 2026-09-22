@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress",
+  "type": "registry:ui",
+  "title": "shadcn-expressive · progress",
+  "description": "Base UI + Nova API and dimensions; M3E-inspired appearance. Source-owned, no theme provider.",
+  "dependencies": [
+    "@base-ui/react@1.8.0",
+    "cn@0.2.6"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/progress.tsx",
+      "type": "registry:ui",
+      "target": "@ui/progress.tsx",
+      "content": "/* Derived from shadcn/ui 98a1fe67b439324ddc857f47fbdce056600a4329.\nMIT License\n\nCopyright (c) 2023 shadcn\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n\"use client\";\n\nimport { Progress as ProgressPrimitive } from \"@base-ui/react/progress\";\nimport { cn } from \"cn\";\n\nfunction Progress({\n  className,\n  children,\n  value,\n  ...props\n}: ProgressPrimitive.Root.Props) {\n  return (\n    <ProgressPrimitive.Root\n      value={value}\n      data-slot=\"progress\"\n      className={\n        typeof className === \"function\"\n          ? (state) => cn(\"flex flex-wrap gap-3\", className(state))\n          : cn(\"flex flex-wrap gap-3\", className)\n      }\n      {...props}\n    >\n      {children}\n      <ProgressTrack>\n        <ProgressIndicator />\n      </ProgressTrack>\n    </ProgressPrimitive.Root>\n  );\n}\n\nfunction ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {\n  return (\n    <ProgressPrimitive.Track\n      className={\n        typeof className === \"function\"\n          ? (state) =>\n              cn(\n                \"bg-muted relative flex h-1 w-full items-center overflow-x-hidden rounded-full\",\n                className(state)\n              )\n          : cn(\n              \"bg-muted relative flex h-1 w-full items-center overflow-x-hidden rounded-full\",\n              className\n            )\n      }\n      data-slot=\"progress-track\"\n      {...props}\n    />\n  );\n}\n\nfunction ProgressIndicator({\n  className,\n  ...props\n}: ProgressPrimitive.Indicator.Props) {\n  return (\n    <ProgressPrimitive.Indicator\n      data-slot=\"progress-indicator\"\n      className={\n        typeof className === \"function\"\n          ? (state) =>\n              cn(\n                \"bg-primary h-full transition-all motion-reduce:animate-none motion-reduce:transition-none\",\n                className(state)\n              )\n          : cn(\n              \"bg-primary h-full transition-all motion-reduce:animate-none motion-reduce:transition-none\",\n              className\n            )\n      }\n      {...props}\n    />\n  );\n}\n\nfunction ProgressLabel({ className, ...props }: ProgressPrimitive.Label.Props) {\n  return (\n    <ProgressPrimitive.Label\n      className={\n        typeof className === \"function\"\n          ? (state) => cn(\"text-sm font-medium\", className(state))\n          : cn(\"text-sm font-medium\", className)\n      }\n      data-slot=\"progress-label\"\n      {...props}\n    />\n  );\n}\n\nfunction ProgressValue({ className, ...props }: ProgressPrimitive.Value.Props) {\n  return (\n    <ProgressPrimitive.Value\n      className={\n        typeof className === \"function\"\n          ? (state) =>\n              cn(\n                \"text-muted-foreground ml-auto text-sm tabular-nums\",\n                className(state)\n              )\n          : cn(\"text-muted-foreground ml-auto text-sm tabular-nums\", className)\n      }\n      data-slot=\"progress-value\"\n      {...props}\n    />\n  );\n}\n\nexport {\n  Progress,\n  ProgressTrack,\n  ProgressIndicator,\n  ProgressLabel,\n  ProgressValue,\n};\n"
+    }
+  ],
+  "meta": {
+    "version": "0.2.0",
+    "upstream": "98a1fe67b439324ddc857f47fbdce056600a4329",
+    "base": "base",
+    "style": "nova",
+    "sha256": "76bf4db772b428945e4bf015c5e655953b86722eb1a35b64c45cba5b98875165"
+  }
+}

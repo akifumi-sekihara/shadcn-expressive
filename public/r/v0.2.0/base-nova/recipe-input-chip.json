@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "recipe-input-chip",
+  "type": "registry:block",
+  "title": "shadcn-expressive · recipe-input-chip",
+  "description": "Base UI + Nova API and dimensions; M3E-inspired appearance. Source-owned, no theme provider.",
+  "registryDependencies": [
+    "http://127.0.0.1:5173/r/v0.2.0/base-nova/combobox.json"
+  ],
+  "files": [
+    {
+      "path": "registry/recipes/recipe-input-chip.tsx",
+      "type": "registry:component",
+      "target": "@components/expressive/recipe-input-chip.tsx",
+      "content": "/* Derived from shadcn/ui 98a1fe67b439324ddc857f47fbdce056600a4329.\nMIT License\n\nCopyright (c) 2023 shadcn\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\nimport {\n  Combobox,\n  ComboboxValue,\n  ComboboxChips,\n  ComboboxChip,\n  ComboboxChipsInput,\n  ComboboxContent,\n  ComboboxList,\n  ComboboxItem,\n  ComboboxEmpty,\n  useComboboxAnchor,\n} from \"@/components/ui/combobox\";\n\nconst topics = [\"デザイン\", \"開発\", \"アクセシビリティ\", \"リサーチ\"];\nexport function InputChipRecipe() {\n  const anchor = useComboboxAnchor();\n  return (\n    <Combobox multiple items={topics} defaultValue={[topics[0]]}>\n      <ComboboxChips ref={anchor}>\n        <ComboboxValue>\n          {(values: string[]) => (\n            <>\n              {values.map((value) => (\n                <ComboboxChip key={value} aria-label={value}>\n                  {value}\n                </ComboboxChip>\n              ))}\n              <ComboboxChipsInput\n                aria-label=\"トピック\"\n                placeholder=\"トピックを追加\"\n              />\n            </>\n          )}\n        </ComboboxValue>\n      </ComboboxChips>\n      <ComboboxContent anchor={anchor}>\n        <ComboboxEmpty>候補がありません</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.2.0",
+    "upstream": "98a1fe67b439324ddc857f47fbdce056600a4329",
+    "base": "base",
+    "style": "nova",
+    "sha256": "20ec13740a07a215ffe66ae5c771b48abe7f51f4cc8044ba05fa51fd9035d8e4"
+  }
+}

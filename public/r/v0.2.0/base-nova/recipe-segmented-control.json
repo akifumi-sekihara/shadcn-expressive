@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "recipe-segmented-control",
+  "type": "registry:block",
+  "title": "shadcn-expressive · recipe-segmented-control",
+  "description": "Base UI + Nova API and dimensions; M3E-inspired appearance. Source-owned, no theme provider.",
+  "registryDependencies": [
+    "http://127.0.0.1:5173/r/v0.2.0/base-nova/toggle-group.json"
+  ],
+  "files": [
+    {
+      "path": "registry/recipes/recipe-segmented-control.tsx",
+      "type": "registry:component",
+      "target": "@components/expressive/recipe-segmented-control.tsx",
+      "content": "/* Derived from shadcn/ui 98a1fe67b439324ddc857f47fbdce056600a4329.\nMIT License\n\nCopyright (c) 2023 shadcn\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\nimport { ToggleGroup, ToggleGroupItem } from \"@/components/ui/toggle-group\";\n\nexport function SegmentedControlRecipe() {\n  return (\n    <ToggleGroup\n      aria-label=\"表示期間\"\n      defaultValue={[\"week\"]}\n      spacing={0}\n      variant=\"outline\"\n    >\n      <ToggleGroupItem value=\"day\">日</ToggleGroupItem>\n      <ToggleGroupItem value=\"week\">週</ToggleGroupItem>\n      <ToggleGroupItem value=\"month\">月</ToggleGroupItem>\n    </ToggleGroup>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.2.0",
+    "upstream": "98a1fe67b439324ddc857f47fbdce056600a4329",
+    "base": "base",
+    "style": "nova",
+    "sha256": "da7bf32dd1777be5f3b30dc9e19ed6410f04db83c2b1f698000bb213523c9636"
+  }
+}
