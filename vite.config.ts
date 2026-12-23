@@ -28,6 +28,8 @@ export default defineConfig({
   fmt: {
     ...ultraciteFmt,
     ignorePatterns: [
+      // Has its own tools and checks.
+      "packages/**",
       "vendor/**",
       "fixtures/nova/**",
       "public/r/**",
@@ -40,7 +42,13 @@ export default defineConfig({
   },
   lint: {
     extends: [ultraciteCore, ultraciteReact],
-    ignorePatterns: ["vendor/**", "fixtures/nova/**", "dist/**", "public/r/**"],
+    ignorePatterns: [
+      "packages/**",
+      "vendor/**",
+      "fixtures/nova/**",
+      "dist/**",
+      "public/r/**",
+    ],
     options: { typeAware: false, typeCheck: false },
     // Preserve upstream declaration order and component structure for reviewable diffs.
     rules: {

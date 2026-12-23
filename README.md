@@ -1,5 +1,7 @@
 # shadcn-expressive
 
+> Material 3 Expressiveの再現版は、[Astryx](https://github.com/meta/astryx)の追加パッケージとして [`packages/astryx-m3e`](packages/astryx-m3e/README.md) で作り直しています。以下は以前のshadcn/ui版の説明です。
+
 Base UI＋NovaのAPIと寸法を維持して、Material 3 Expressiveに着想を得たshape・surface・状態表現を導入するソースレジストリです。26 UI部品、5レシピ、任意テーマ、操作可能なギャラリーを含みます。
 
 M3E公式実装ではありません。旧Radix版の移行、Materialのdp寸法、spring、ripple、隣接ボタンの連動変形は対象外です。

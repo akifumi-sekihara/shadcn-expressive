@@ -1,0 +1,330 @@
+/*
+ * Sizes and colors follow @material/web's md-comp-slider tokens. Every place on
+ * the track is measured from the start edge, so the slider mirrors under RTL.
+ */
+@layer astryx-theme {
+  .astryx-m3-slider {
+    --m3-slider-track: 16px;
+    --m3-slider-corner: 8px;
+    --m3-slider-handle-height: 44px;
+    --m3-slider-handle: 4px;
+    --m3-slider-gap: 6px;
+    --m3-slider-inner: 2px;
+    --m3-slider-active-color: var(--md-sys-color-primary);
+    --m3-slider-inactive-color: var(--md-sys-color-secondary-container);
+    --m3-slider-on-active: var(--md-sys-color-on-primary);
+    --m3-slider-on-inactive: var(--md-sys-color-on-secondary-container);
+    /* The handle stays inside the track at both ends, like the native thumb. */
+    --m3-slider-center: calc(
+      var(--m3-slider-handle) / 2 + var(--m3-slider-value) *
+        (100% - var(--m3-slider-handle))
+    );
+    --m3-slider-clear: calc(var(--m3-slider-handle) / 2 + var(--m3-slider-gap));
+
+    display: grid;
+    gap: 4px;
+    inline-size: 100%;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .astryx-m3-slider[data-size="s"] {
+    --m3-slider-track: 24px;
+  }
+  .astryx-m3-slider[data-size="m"] {
+    --m3-slider-track: 40px;
+    --m3-slider-corner: 12px;
+  }
+  .astryx-m3-slider[data-size="l"] {
+    --m3-slider-track: 56px;
+    --m3-slider-corner: 16px;
+    --m3-slider-handle-height: 68px;
+  }
+  .astryx-m3-slider[data-size="xl"] {
+    --m3-slider-track: 96px;
+    --m3-slider-corner: 28px;
+    --m3-slider-handle-height: 108px;
+  }
+
+  .astryx-m3-slider-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    letter-spacing: 0.00625rem;
+  }
+  .astryx-m3-slider-label[data-hidden] {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .astryx-m3-slider-control {
+    position: relative;
+    block-size: var(--m3-slider-handle-height);
+  }
+
+  .astryx-m3-slider-control > input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    cursor: grab;
+    appearance: none;
+    background: none;
+    opacity: 0;
+    touch-action: pan-y;
+  }
+  .astryx-m3-slider-control > input:active {
+    cursor: grabbing;
+  }
+  .astryx-m3-slider-control > input:disabled {
+    cursor: default;
+  }
+  /* The hidden thumb is as wide as the drawn one, so both travel alike. */
+  .astryx-m3-slider-control > input::-webkit-slider-thumb {
+    inline-size: var(--m3-slider-handle);
+    block-size: var(--m3-slider-handle-height);
+    appearance: none;
+  }
+  .astryx-m3-slider-control > input::-moz-range-thumb {
+    inline-size: var(--m3-slider-handle);
+    block-size: var(--m3-slider-handle-height);
+    border: 0;
+    border-radius: 0;
+  }
+
+  .astryx-m3-slider-track {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: calc(50% - var(--m3-slider-track) / 2);
+    block-size: var(--m3-slider-track);
+    overflow: hidden;
+    border-radius: var(--m3-slider-corner);
+  }
+
+  .astryx-m3-slider-before,
+  .astryx-m3-slider-active,
+  .astryx-m3-slider-after {
+    position: absolute;
+    inset-block: 0;
+    border-radius: var(--m3-slider-inner);
+    background-color: var(--m3-slider-inactive-color);
+  }
+  .astryx-m3-slider-active {
+    inset-inline: 0
+      calc(100% - var(--m3-slider-center) + var(--m3-slider-clear));
+    background-color: var(--m3-slider-active-color);
+  }
+  .astryx-m3-slider-after {
+    inset-inline: calc(var(--m3-slider-center) + var(--m3-slider-clear)) 0;
+  }
+  .astryx-m3-slider-before {
+    display: none;
+  }
+
+  /* The outer ends follow the track, so an outline in forced colors does too. */
+  .astryx-m3-slider-before,
+  .astryx-m3-slider[data-origin="start"] .astryx-m3-slider-active {
+    border-start-start-radius: var(--m3-slider-corner);
+    border-end-start-radius: var(--m3-slider-corner);
+  }
+  .astryx-m3-slider-after {
+    border-start-end-radius: var(--m3-slider-corner);
+    border-end-end-radius: var(--m3-slider-corner);
+  }
+
+  /* From the center, the active track runs either way. */
+  .astryx-m3-slider[data-origin="center"] .astryx-m3-slider-before {
+    display: block;
+  }
+  .astryx-m3-slider[data-origin="center"][data-side="after"] {
+    .astryx-m3-slider-before {
+      inset-inline: 0
+        max(
+          calc(50% + var(--m3-slider-gap) / 2),
+          calc(100% - var(--m3-slider-center) + var(--m3-slider-clear))
+        );
+    }
+    .astryx-m3-slider-active {
+      inset-inline-start: calc(50% + var(--m3-slider-gap) / 2);
+    }
+  }
+  .astryx-m3-slider[data-origin="center"][data-side="before"] {
+    .astryx-m3-slider-before {
+      inset-inline: 0
+        calc(100% - var(--m3-slider-center) + var(--m3-slider-clear));
+    }
+    .astryx-m3-slider-active {
+      inset-inline: calc(var(--m3-slider-center) + var(--m3-slider-clear))
+        calc(50% + var(--m3-slider-gap) / 2);
+    }
+    .astryx-m3-slider-after {
+      inset-inline-start: calc(50% + var(--m3-slider-gap) / 2);
+    }
+  }
+
+  .astryx-m3-slider-end,
+  .astryx-m3-slider-stop {
+    position: absolute;
+    inset-block-start: calc(50% - 2px);
+    inline-size: 4px;
+    block-size: 4px;
+    border-radius: 50%;
+    background-color: var(--m3-slider-on-inactive);
+  }
+  .astryx-m3-slider-end {
+    inset-inline-end: 4px;
+  }
+  .astryx-m3-slider-stop {
+    /* The first and last dots keep the end indicator's 4px from the edge. */
+    inset-inline-start: calc(4px + var(--m3-slider-stop) * (100% - 12px));
+  }
+  .astryx-m3-slider-stop[data-active] {
+    background-color: var(--m3-slider-on-active);
+  }
+
+  .astryx-m3-slider-handle {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(
+      var(--m3-slider-center) - var(--m3-slider-handle) / 2
+    );
+    inline-size: var(--m3-slider-handle);
+    border-radius: 9999px;
+    background-color: var(--m3-slider-active-color);
+    transition: scale var(--md-sys-motion-spring-fast-spatial-duration)
+      var(--md-sys-motion-spring-fast-spatial);
+  }
+  /* Pressed or focused, the handle narrows from 4px to 2px. */
+  .astryx-m3-slider-control
+    > input:is(:active, :focus-visible):enabled
+    ~ .astryx-m3-slider-handle {
+    scale: 0.5 1;
+  }
+  .astryx-m3-slider-control > input:focus-visible ~ .astryx-m3-slider-handle {
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: 2px;
+  }
+
+  .astryx-m3-slider-indicator {
+    position: absolute;
+    inset-block-end: calc(100% + 12px);
+    inset-inline-start: var(--m3-slider-center);
+    min-inline-size: 48px;
+    padding: 12px 16px;
+    border-radius: 9999px;
+    background-color: var(--md-sys-color-inverse-surface);
+    color: var(--md-sys-color-inverse-on-surface);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    scale: 0.6;
+    translate: -50% 0;
+    transform-origin: bottom center;
+    transition:
+      opacity var(--md-sys-motion-spring-fast-effects-duration)
+        var(--md-sys-motion-spring-fast-effects),
+      scale var(--md-sys-motion-spring-fast-spatial-duration)
+        var(--md-sys-motion-spring-fast-spatial);
+  }
+  .astryx-m3-slider-indicator:dir(rtl) {
+    translate: 50% 0;
+  }
+  .astryx-m3-slider-control
+    > input:is(:active, :focus-visible):enabled
+    ~ .astryx-m3-slider-indicator {
+    opacity: 1;
+    scale: 1;
+  }
+
+  .astryx-m3-slider[data-disabled] {
+    --m3-slider-active-color: color-mix(
+      in srgb,
+      var(--md-sys-color-on-surface) 38%,
+      transparent
+    );
+    --m3-slider-inactive-color: color-mix(
+      in srgb,
+      var(--md-sys-color-on-surface) 12%,
+      transparent
+    );
+    --m3-slider-on-active: var(--md-sys-color-inverse-on-surface);
+    --m3-slider-on-inactive: color-mix(
+      in srgb,
+      var(--md-sys-color-on-surface) 38%,
+      transparent
+    );
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-m3-slider-handle,
+    .astryx-m3-slider-indicator {
+      transition-duration: 0s;
+    }
+  }
+
+  /* System colors, so the track and the handle stay visible. */
+  @media (forced-colors: active) {
+    .astryx-m3-slider {
+      --m3-slider-active-color: Highlight;
+      --m3-slider-inactive-color: Canvas;
+      --m3-slider-on-active: HighlightText;
+      --m3-slider-on-inactive: CanvasText;
+    }
+    .astryx-m3-slider[data-disabled] {
+      --m3-slider-active-color: GrayText;
+      --m3-slider-inactive-color: Canvas;
+      --m3-slider-on-active: Canvas;
+      --m3-slider-on-inactive: GrayText;
+    }
+    .astryx-m3-slider-control {
+      forced-color-adjust: none;
+    }
+    .astryx-m3-slider-before,
+    .astryx-m3-slider-after {
+      border: 1px solid var(--m3-slider-on-inactive);
+    }
+    .astryx-m3-slider-indicator {
+      border: 1px solid CanvasText;
+      background-color: Canvas;
+      color: CanvasText;
+    }
+  }
+
+  /* A hovered switch. The theme cannot limit this to devices that hover. */
+  @media (hover: hover) {
+    .astryx-switch-field:hover:not(:active)
+      .astryx-switch:not([data-disabled])
+      > .astryx-switch-thumb {
+      --color-background-surface: var(--md-sys-color-on-surface-variant);
+      box-shadow: 0 0 0 12px
+        color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+    }
+    .astryx-switch-field:hover:not(:active)
+      .astryx-switch:not([data-disabled])
+      > .astryx-switch-thumb[data-checked] {
+      --color-background-surface: var(--md-sys-color-primary-container);
+      box-shadow: 0 0 0 8px
+        color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+    }
+  }
+
+  /* The theme's fills hide Astryx's own system colors for these states. */
+  @media (forced-colors: active) {
+    .astryx-toggle-button[data-m3-variant][data-m3-size][data-is-pressed="true"] {
+      background-color: Highlight;
+      color: HighlightText;
+    }
+    .astryx-button[data-m3-size]:disabled,
+    .astryx-button[data-m3-size][aria-disabled="true"] {
+      color: GrayText;
+    }
+  }
+}

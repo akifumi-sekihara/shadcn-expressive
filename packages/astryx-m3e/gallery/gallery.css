@@ -1,0 +1,39 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@400;500;700&display=swap");
+
+main {
+  display: grid;
+  gap: 40px;
+  min-block-size: 100vh;
+  padding: 32px;
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--font-family-body);
+}
+
+header {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+section {
+  display: grid;
+  gap: 16px;
+}
+
+h2 {
+  font-size: 1rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.stack {
+  display: grid;
+  gap: 24px;
+  max-inline-size: 480px;
+}

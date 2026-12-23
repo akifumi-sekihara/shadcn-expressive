@@ -1,0 +1,36 @@
+name: astryx-m3e
+on:
+  push:
+    paths: ["packages/astryx-m3e/**", ".github/workflows/astryx-m3e.yml"]
+  pull_request:
+    paths: ["packages/astryx-m3e/**", ".github/workflows/astryx-m3e.yml"]
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: packages/astryx-m3e
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.15.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.21.0
+          cache: pnpm
+          cache-dependency-path: packages/astryx-m3e/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Generated files are up to date
+        run: git diff --exit-code -- .
+      - run: pnpm check
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: astryx-m3e-test-results
+          path: packages/astryx-m3e/test-results/

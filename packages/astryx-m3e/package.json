@@ -1,0 +1,78 @@
+{
+  "name": "astryx-m3e",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Material 3 Expressive theme and components for Astryx.",
+  "keywords": [
+    "astryx",
+    "design-system",
+    "material-3-expressive",
+    "react"
+  ],
+  "homepage": "https://github.com/akifumi-sekihara/shadcn-expressive#readme",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akifumi-sekihara/shadcn-expressive.git",
+    "directory": "packages/astryx-m3e"
+  },
+  "files": [
+    "astryx.integration.mjs",
+    "components",
+    "themes",
+    "LICENSES",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "type": "module",
+  "exports": {
+    "./themes/m3e": "./themes/m3e/m3e.js",
+    "./themes/m3e.css": "./themes/m3e/m3e.css",
+    "./components/M3Button": "./components/M3Button.tsx",
+    "./components/M3ToggleButton": "./components/M3ToggleButton.tsx",
+    "./components/M3ButtonGroup": "./components/M3ButtonGroup.tsx",
+    "./components/M3Slider": "./components/M3Slider.tsx",
+    "./components.css": "./components/m3-components.css"
+  },
+  "scripts": {
+    "dev": "vp dev",
+    "tokens": "node scripts/generate-tokens.mjs",
+    "build": "pnpm tokens && astryx theme build themes/m3e/m3eTheme.ts",
+    "check": "vp check && tsc --noEmit && astryx integration check --strict",
+    "test": "playwright test",
+    "fix": "vp check --fix"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "0.7.32",
+    "@astryxdesign/core": "0.7.32",
+    "@axe-core/playwright": "4.13.0",
+    "@material/web": "2.5.0",
+    "@playwright/test": "1.63.0",
+    "@stylexjs/stylex": "^0.19.2",
+    "@types/node": "24.13.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.1",
+    "oxfmt": "0.68.0",
+    "oxlint": "1.82.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "typescript": "6.0.3",
+    "ultracite": "7.12.0",
+    "vite-plus": "0.3.3"
+  },
+  "peerDependencies": {
+    "@astryxdesign/cli": ">=0.6.4",
+    "@astryxdesign/core": ">=0.7.32 <0.8.0",
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "peerDependenciesMeta": {
+    "@astryxdesign/cli": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "packageManager": "pnpm@11.15.1"
+}
